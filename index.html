@@ -172,7 +172,7 @@ h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,10vw,96px);letter-sp
   <div class="card">
     <div class="card-head"><div class="ch-dot" style="background:var(--muted)"></div><h2>חוקים ודגשים</h2></div>
     <div class="rules-grid">
-      <div class="rule-item"><span class="ri">⚡</span><span>אדם שלא ביצע תרגיל יספר כ-0 ויפגע בממוצע הקבוצה</span></div>
+      <div class="rule-item"><span class="ri">⚡</span><span>אדם שלא ביצע תרגיל יספר כ-0 ויפגע בממוצע הקבוצה · באתגרי זמן — יירשם לו זמן עונש (15:00 בריצת אוקטובר)</span></div>
       <div class="rule-item"><span class="ri">🏅</span><span>בסיום כל חודש — האדם עם התוצאה הטובה ביותר מוסיף 2 נק׳ לקבוצה</span></div>
       <div class="rule-item"><span class="ri">📊</span><span>בסיום כל רבעון תפורסם טבלת הובלה מחלקתית</span></div>
       <div class="rule-item"><span class="ri">🚫</span><span>אדם שלא ישלח 2 צ׳אלנג׳ים שנתיים יודח מאתגר הזהב</span></div>
@@ -192,7 +192,8 @@ h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,10vw,96px);letter-sp
 const COLORS = { נשר:'var(--nesher)', דוב:'var(--dov)', נמר:'var(--namer)', זאב:'var(--zaev)' };
 const TEAM_BG = { נשר:'rgba(255,87,34,.15)', דוב:'rgba(41,121,255,.15)', נמר:'rgba(0,200,83,.15)', זאב:'rgba(170,0,255,.15)' };
 const MONTHS_ORDER = ['פבואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
-const COMPLETED = ['פבואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט'];
+const COMPLETED = ['פבואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','אוקטובר'];
+const SKIPPED = ['ספטמבר']; // חודש שעבר בלי צ׳אלנג׳ וללא ניקוד — מוצג באפור
 
 const CHALLENGES = {
   פבואר: { title:'PULLUP45 — 45 מתח על זמן', desc:'זמן נמוך = טוב יותר. תוצאות בפורמט דקות:שניות.', champion:'תמיר' },
@@ -202,8 +203,10 @@ const CHALLENGES = {
   יוני: { title:'איש תלוי', desc:'הקבוצה בעלת הזמן הארוך ביותר מנצחת. לא יודעים כמה האחרים עשו עד השנייה האחרונה. מינימום זמן לאדם 15 שניות.', champion:'נבו — +2 נק׳ לזאב' },
   יולי: { title:'SQUAT KING', desc:'מקסימום חזרות סקוואט (משקל גוף).', champion:'ארז — 26 חזרות → +2 נק׳ לנמר' },
   אוגוסט: { title:'לחיצת חזה', desc:'80% ממשקל הגוף — מקסימום חזרות (מוט חופשי).', champion:'דורדיה — 35 חזרות → +2 נק׳ לנמר' },
-  ספטמבר: { title:'ריצה', desc:'סכום של 15 דק׳ ריצה לאדם (מינימום 5 דק׳ לאדם, ניתן לחלק בין חברי הקבוצה). התוצאה — ממוצע המרחק הקבוצתי.', champion:null },
-  אוקטובר: { title:'בטן', desc:'', champion:null },
+  ספטמבר: { title:'ללא אתגר קבוצתי', desc:'בספטמבר לא התקיים אתגר קבוצתי — הניקוד המצטבר נשאר ללא שינוי.', champion:null, skipped:true },
+  אוקטובר: { title:'ריצת 2 ק״מ', desc:'זמן נמוך = טוב יותר. הקבוצה עם הממוצע הנמוך ביותר זוכה. מי שלא ביצע — נרשם לו זמן עונש של 15:00.', champion:'ארז — 06:24 → +2 נק׳ לנמר' },
+  נובמבר: { title:'שכיבות סמיכה', desc:'', champion:null },
+  דצמבר: { title:'אירוע כושר תחרותי', desc:'', champion:null },
 };
 
 // אפריל: [שם, חזרות מקוריות, סוג (x2/d2/eq), ניקוד סופי, isMVP]
@@ -310,6 +313,17 @@ const MONTHLY_RESULTS = {
       נשר: [['ברגר','10',false],['גמליאל','4',false],['אלכסיי','0',false],['אקלו','0',false],['נועם','0',false]],
     }
   },
+  אוקטובר: {
+    scores: { נמר:12, דוב:7, זאב:5, נשר:3 },
+    avgs: { נמר:'08:40', דוב:'09:58', זאב:'12:41', נשר:'14:36' },
+    mvpNote: '⭐ ארז (נמר) — 06:24, הזמן המהיר ביותר → +2 בונוס לנמר &nbsp;|&nbsp; לא ביצע = זמן עונש 15:00',
+    teams: {
+      נמר: [['ארז','06:24',true],['קקון','08:42',false],['דורדיה','09:38',false],['קובי','09:54',false]],
+      דוב: [['אשכנזי','08:53',false],['ליברטי','10:05',false],['ירין','10:57',false]],
+      זאב: [['תמיר','08:03',false],['גבאי','לא ביצע (15:00)',false],['אופיר','לא ביצע (15:00)',false]],
+      נשר: [['נועם','13:00',false],['גמליאל','לא ביצע (15:00)',false],['ברגר','לא ביצע (15:00)',false],['אלכסיי','לא ביצע (15:00)',false],['אקלו','לא ביצע (15:00)',false]],
+    }
+  },
 };
 
 const CUMULATIVE = {
@@ -320,15 +334,16 @@ const CUMULATIVE = {
   יוני: { נשר:17, דוב:25, נמר:43, זאב:50 },
   יולי: { נשר:20, דוב:32, נמר:55, זאב:55 },
   אוגוסט: { נשר:23, דוב:39, נמר:67, זאב:60 },
+  אוקטובר: { נשר:26, דוב:46, נמר:79, זאב:65 },
 };
 
 const GOLD = [
-  { name:'ארז',    team:'נמר', scores:{ פבואר:10, מרץ:12, אפריל:30, מאי:33, יוני:38, יולי:37, אוגוסט:32 } },
-  { name:'אשכנזי', team:'דוב', scores:{ פבואר:0,  מרץ:20, אפריל:21, מאי:23, יוני:25, יולי:20, אוגוסט:22 } },
+  { name:'ארז',    team:'נמר', scores:{ פבואר:10, מרץ:12, אפריל:30, מאי:33, יוני:38, יולי:37, אוגוסט:32, אוקטובר:21 } },
+  { name:'אשכנזי', team:'דוב', scores:{ פבואר:0,  מרץ:20, אפריל:21, מאי:23, יוני:25, יולי:20, אוגוסט:22, אוקטובר:10 } },
   { name:'נבו',    team:'זאב', scores:{ פבואר:0,  מרץ:21, אפריל:19, מאי:24, יוני:27, יולי:29 } },
   { name:'אקלו',   team:'נשר', scores:{ פבואר:0,  מרץ:0,  אפריל:16, מאי:17 } },
   { name:'תמיר',   team:'זאב', scores:{ מאי:20 } },
-  { name:'אופיר',  team:'זאב', scores:{ מאי:32, יוני:42, יולי:45, אוגוסט:24 } },
+  { name:'אופיר',  team:'זאב', scores:{ מאי:32, יוני:42, יולי:45, אוגוסט:24, ספטמבר:41 } },
   { name:'ירין',   team:'דוב', scores:{} },
   { name:'ברגר',   team:'נשר', scores:{} },
   { name:'גמליאל', team:'נשר', scores:{} },
@@ -343,7 +358,7 @@ const GOLD = [
   { name:'קקון',   team:'נמר', scores:{} },
 ];
 
-let activeMonth = 'אוגוסט';
+let activeMonth = 'אוקטובר';
 
 function showPage(id, btn) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -371,7 +386,7 @@ function renderLeague() {
 }
 
 function renderTimeline() {
-  const done = COMPLETED.length, total = MONTHS_ORDER.length;
+  const done = COMPLETED.length + SKIPPED.length, total = MONTHS_ORDER.length;
   const pct = Math.round(done/total*100);
   document.getElementById('seasonText').textContent = `${done} מתוך ${total} חודשים הושלמו`;
   document.getElementById('seasonPct').textContent = pct + '%';
@@ -385,7 +400,8 @@ function renderTimeline() {
     const blocks = sorted
       ? sorted.map(([t,v]) => `<div class="tl-block" style="background:${COLORS[t]};opacity:${.25+.75*(v/maxV)}"></div>`).join('')
       : '<div class="tl-block" style="background:var(--border)"></div>'.repeat(4);
-    return `<div class="tl-month"><div class="tl-label ${labelCls}">${m.slice(0,3)}</div><div class="tl-blocks">${blocks}</div></div>`;
+    const skipped = SKIPPED.includes(m);
+    return `<div class="tl-month" ${skipped?'style="opacity:.35" title="לא בוצע צ׳אלנג׳ — ללא ניקוד"':''}><div class="tl-label ${labelCls}">${m.slice(0,3)}</div><div class="tl-blocks">${blocks}</div></div>`;
   }).join('');
 }
 
@@ -394,7 +410,8 @@ function renderPills() {
     const locked = !COMPLETED.includes(m);
     const active = m === activeMonth ? 'active' : '';
     const cls = locked ? 'pill locked' : `pill ${active}`;
-    return `<button class="${cls}" ${locked?'':  `onclick="selectMonth('${m}')"`}>${m}</button>`;
+    const tip = SKIPPED.includes(m) ? 'title="לא בוצע צ׳אלנג׳ — ללא ניקוד"' : '';
+    return `<button class="${cls}" ${tip} ${locked?'':  `onclick="selectMonth('${m}')"`}>${m}</button>`;
   }).join('');
 }
 
@@ -467,7 +484,9 @@ function renderMonthDetail() {
       ${ch?.champion ? `<div class="ch-champ">⭐ מצטיין: ${ch.champion}</div>` : ''}
     </div>`;
 
-  if (!res) {
+  if (!res && ch?.skipped) {
+    html += `<div style="padding:36px;text-align:center;color:var(--muted);font-size:14px;"><span style="font-size:32px;display:block;margin-bottom:10px">⏸️</span>החודש לא התקיים אתגר קבוצתי</div>`;
+  } else if (!res) {
     html += `<div style="padding:36px;text-align:center;color:var(--muted);font-size:14px;"><span style="font-size:32px;display:block;margin-bottom:10px">⏳</span>נתונים יתעדכנו בסוף החודש</div>`;
   } else {
     if (res.mvpNote) {
@@ -509,7 +528,10 @@ function renderGold() {
     const leaderEl = document.createElement('div');
     leaderEl.id = 'goldLeader';
     leaderEl.style.cssText = 'padding:10px 20px;background:rgba(240,192,64,.1);border-bottom:1px solid rgba(240,192,64,.25);font-size:13px;font-weight:700;color:var(--gold);display:flex;align-items:center;gap:8px;';
-    leaderEl.innerHTML = `👑 מוביל: ${leader.name} — ${leaderTotal} נק׳ &nbsp;<span style="font-size:11px;font-weight:400;color:var(--muted)">(${leader.team})</span>`;
+    const second = sorted[1];
+    const secondTotal = Object.values(second.scores).reduce((s,v)=>s+v,0);
+    leaderEl.innerHTML = `👑 מוביל: ${leader.name} — ${leaderTotal} נק׳ &nbsp;<span style="font-size:11px;font-weight:400;color:var(--muted)">(${leader.team})</span>
+      <span style="margin-right:auto;color:#c0c0c0;">🥈 שני: ${second.name} — ${secondTotal} נק׳ &nbsp;<span style="font-size:11px;font-weight:400;color:var(--muted)">(${second.team})</span></span>`;
     banner.insertAdjacentElement('afterend', leaderEl);
   }
   let html = `<thead><tr><th style="width:40px">#</th><th>שם</th><th>קבוצה</th>
@@ -530,7 +552,7 @@ function renderGold() {
 }
 
 function renderChallengesList() {
-  const upcoming = ['ספטמבר','אוקטובר'];
+  const upcoming = ['נובמבר','דצמבר'];
   document.getElementById('challengesList').innerHTML = upcoming.map(m => {
     const ch = CHALLENGES[m];
     return `<div style="display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid var(--border);">
